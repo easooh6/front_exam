@@ -5,7 +5,10 @@
   "scripts": {
     "dev": "next dev -p 3000",
     "build": "next build",
-    "start": "next start -p 3000"
+    "start": "next start -p 3000",
+    "test": "npm --prefix client test",
+    "lint:client": "npm --prefix client run lint",
+    "dev:client": "npm --prefix client run dev"
   },
   "dependencies": {
     "ioredis": "^5.11.1",
