@@ -46,11 +46,8 @@ export async function GET(request) {
 
     return error('Pass lat & lon or city & country', 400);
   } catch (e) {
-    if (e instanceof WeatherApiError) {
-      console.error(e);
-      return error(e.message, e.status);
-    }
     console.error(e);
+    if (e instanceof WeatherApiError) return error(e.message, e.status);
     return error('Internal server error', 500);
   }
 }

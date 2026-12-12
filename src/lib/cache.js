@@ -4,6 +4,7 @@ const TTL_SECONDS = Number(process.env.WEATHER_CACHE_TTL) || 20 * 60;
 
 export async function cached(key, fetcher) {
   const redis = getRedis();
+  if (!redis) return fetcher();
 
   try {
     const hit = await redis.get(key);

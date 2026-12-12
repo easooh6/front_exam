@@ -15,8 +15,8 @@ export function getWeatherByCoords(lat, lon) {
 export function getWeatherByCity(city, country) {
   const key = `weather:city:${city.toLowerCase()}:${country}`;
   return cached(key, async () => {
-    const { lat, lon } = await getCityDirect(city, country);
-    const weather = await getCityInfo(lat, lon);
-    return { city, country, ...weather };
+    const place = await getCityDirect(city, country);
+    const weather = await getCityInfo(place.lat, place.lon);
+    return { city: place.city, country: place.country, ...weather };
   });
 }

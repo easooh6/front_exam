@@ -33,7 +33,7 @@ function getConfig() {
   const baseUrl = process.env.WEATHER_URL || 'http://api.openweathermap.org';
   const apiKey = process.env.WEATHER_API;
   if (!apiKey) {
-    throw new WeatherApiError('WEATHER_API env variable is not set', 500);
+    throw new Error('WEATHER_API env variable is not set');
   }
   return { baseUrl, apiKey };
 }
@@ -73,13 +73,19 @@ export async function getCityDirect(city, countryCode, limit = 1) {
     'city direct'
   );
   if (!Array.isArray(data) || data.length === 0) throw new GeoNotFoundError();
-  return { lat: data[0].lat, lon: data[0].lon };
+  const [place] = data;
+  return {
+    lat: place.lat,
+    lon: place.lon,
+    city: place.name,
+    country: place.country,
+  };
 }
 
 export async function getCityReverse(lat, lon) {
   const data = await request('/geo/1.0/reverse', { lat, lon }, 'city reverse');
-  if (!Array.isArray(data) || data.length === 0) throw new GeoNotFoundError();
-  return { city: data[0].name ?? null, country: data[0].country ?? null };
+  const [place] = Array.isArray(data) ? data : [];
+  return { city: place?.name ?? null, country: place?.country ?? null };
 }
 
 export async function getCityInfo(lat, lon) {
