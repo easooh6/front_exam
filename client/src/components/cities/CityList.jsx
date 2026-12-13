@@ -1,11 +1,12 @@
 import CityCard from './CityCard.jsx'
+import styles from './CityList.module.css'
 
-export default function CityList({ cities, favorites, onToggleFavorite }) {
+export default function CityList({ cities, isFavorite, onToggleFavorite }) {
   return (
-    <ul>
+    <ul className={styles.list}>
       {cities.map((city) => (
         <li key={city.id}>
-          <CityCard city={city} isFavorite={favorites.includes(city.id)} onToggleFavorite={onToggleFavorite} />
+          <CityCard city={city} isFavorite={isFavorite(city.id)} onToggleFavorite={onToggleFavorite} />
         </li>
       ))}
     </ul>

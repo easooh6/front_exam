@@ -1,16 +1,23 @@
-import { usePreferences } from '../../context/PreferencesContext.jsx'
+import styles from './WeatherStats.module.css'
 
-export default function WeatherStats({ weather }) {
-  const { formatTemp } = usePreferences()
+const HUMIDITY_UNIT = '%'
+const PRESSURE_UNIT = 'гПа'
 
+export default function WeatherStats({ humidity, pressure }) {
   return (
-    <dl>
-      <dt>Температура</dt>
-      <dd>{formatTemp(weather.temperature)}</dd>
-      <dt>Влажность</dt>
-      <dd>{weather.humidity} %</dd>
-      <dt>Давление</dt>
-      <dd>{weather.pressure} гПа</dd>
+    <dl className={styles.stats}>
+      <div className={styles.item}>
+        <dt className={styles.term}>Влажность</dt>
+        <dd className={styles.value}>
+          {humidity} {HUMIDITY_UNIT}
+        </dd>
+      </div>
+      <div className={styles.item}>
+        <dt className={styles.term}>Давление</dt>
+        <dd className={styles.value}>
+          {pressure} {PRESSURE_UNIT}
+        </dd>
+      </div>
     </dl>
   )
 }
