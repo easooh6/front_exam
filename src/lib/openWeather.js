@@ -94,11 +94,14 @@ export async function getCityInfo(lat, lon) {
     { lat, lon, units: 'metric' },
     'city info'
   );
+  const [condition] = data.weather ?? [];
   return {
     latitude: data.coord.lat,
     longitude: data.coord.lon,
     temperature: data.main.temp,
     humidity: data.main.humidity,
     pressure: data.main.pressure,
+    description: condition?.description ?? null,
+    icon: condition?.icon ?? null,
   };
 }
