@@ -1,6 +1,11 @@
 import cities from '../mocks/cities.json'
 import cityDetails from '../mocks/cityDetails.json'
 
+const API_BASE_URL = import.meta.env.VITE_API_URL ?? ''
+const USE_MOCKS = import.meta.env.VITE_USE_MOCKS === 'true'
+const CITIES_PATH = '/api/cities'
+const WEATHER_PATH = '/api/weather'
+const REQUEST_FAILED_MESSAGE = 'Request failed'
 const MOCK_DELAY_MS = 300
 const NOT_FOUND_STATUS = 404
 const CITY_NOT_FOUND_MESSAGE = 'City not found'
@@ -12,6 +17,25 @@ export class ApiError extends Error {
     this.name = 'ApiError'
     this.status = status
   }
+}
+
+async function readErrorMessage(response) {
+  try {
+    const body = await response.json()
+    return body?.message || REQUEST_FAILED_MESSAGE
+  } catch {
+    return REQUEST_FAILED_MESSAGE
+  }
+}
+
+async function request(path, { signal } = {}) {
+  const response = await fetch(`${API_BASE_URL}${path}`, { signal })
+  if (!response.ok) throw new ApiError(await readErrorMessage(response), response.status)
+  return response.json()
+}
+
+function requestWeather(query, options) {
+  return request(`${WEATHER_PATH}?${new URLSearchParams(query)}`, options)
 }
 
 function createAbortError() {
@@ -78,17 +102,23 @@ function findNearestCity(lat, lon) {
 }
 
 export function getCities({ signal } = {}) {
-  return resolveAfterDelay(() => cities, signal)
+  if (USE_MOCKS) return resolveAfterDelay(() => cities, signal)
+  return request(CITIES_PATH, { signal })
 }
 
 export function getCity(id, { signal } = {}) {
-  return resolveAfterDelay(() => ({ ...findCityById(id), forecast: cityDetails.forecast }), signal)
+  if (USE_MOCKS) {
+    return resolveAfterDelay(() => ({ ...findCityById(id), forecast: cityDetails.forecast }), signal)
+  }
+  return request(`${CITIES_PATH}/${encodeURIComponent(id)}`, { signal })
 }
 
 export function getWeatherByCity(city, country, { signal } = {}) {
-  return resolveAfterDelay(() => toWeather(findCityByName(city, country)), signal)
+  if (USE_MOCKS) return resolveAfterDelay(() => toWeather(findCityByName(city, country)), signal)
+  return requestWeather({ city, country }, { signal })
 }
 
 export function getWeatherByCoords(lat, lon, { signal } = {}) {
-  return resolveAfterDelay(() => toWeather(findNearestCity(lat, lon)), signal)
+  if (USE_MOCKS) return resolveAfterDelay(() => toWeather(findNearestCity(lat, lon)), signal)
+  return requestWeather({ lat, lon }, { signal })
 }
