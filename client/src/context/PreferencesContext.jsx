@@ -1,7 +1,9 @@
-import { createContext, useCallback, useContext, useMemo, useState } from 'react'
+import { createContext, useCallback, useContext, useMemo } from 'react'
+import { useLocalStorage } from '../hooks/useLocalStorage.jsx'
 
 export const UNITS = ['metric', 'imperial']
 const DEFAULT_UNITS = 'metric'
+const STORAGE_KEY = 'units'
 const FAHRENHEIT_RATIO = 9 / 5
 const FAHRENHEIT_OFFSET = 32
 
@@ -13,11 +15,12 @@ function convertTemperature(celsius, units) {
 }
 
 export function PreferencesProvider({ children }) {
-  const [units, setUnits] = useState(DEFAULT_UNITS)
+  const [savedUnits, setUnits] = useLocalStorage(STORAGE_KEY, DEFAULT_UNITS)
+  const units = UNITS.includes(savedUnits) ? savedUnits : DEFAULT_UNITS
 
   const formatTemp = useCallback((celsius) => convertTemperature(celsius, units), [units])
 
-  const value = useMemo(() => ({ units, setUnits, formatTemp }), [units, formatTemp])
+  const value = useMemo(() => ({ units, setUnits, formatTemp }), [units, setUnits, formatTemp])
 
   return <PreferencesContext.Provider value={value}>{children}</PreferencesContext.Provider>
 }
