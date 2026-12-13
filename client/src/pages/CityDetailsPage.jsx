@@ -27,11 +27,13 @@ function CityDetails({ city }) {
         <FavoriteButton cityId={id} name={name} isFavorite={isFavorite(id)} onToggleFavorite={toggleFavorite} />
       </div>
       <p className={styles.country}>{country}</p>
-      <div className={styles.current}>
-        <img src={getIconUrl(weather.icon)} alt={weather.description} width={ICON_SIZE_PX} height={ICON_SIZE_PX} />
-        <p className={styles.temperature}>{formatTemp(weather.temperature)}</p>
+      <div className={styles.overview}>
+        <div className={styles.current}>
+          <img src={getIconUrl(weather.icon)} alt={weather.description} width={ICON_SIZE_PX} height={ICON_SIZE_PX} />
+          <p className={styles.temperature}>{formatTemp(weather.temperature)}</p>
+        </div>
+        <WeatherStats humidity={weather.humidity} pressure={weather.pressure} />
       </div>
-      <WeatherStats humidity={weather.humidity} pressure={weather.pressure} />
       <section aria-labelledby={forecastHeadingId}>
         <h2 id={forecastHeadingId}>Прогноз на 5 дней</h2>
         <ForecastList forecast={forecast} />

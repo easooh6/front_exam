@@ -24,7 +24,8 @@
 }
 
 .link {
-  color: var(--color-accent, inherit);
+  composes: focusable from './Focus.module.css';
+  color: var(--color-primary, inherit);
 }
 
 .country {

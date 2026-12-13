@@ -11,6 +11,7 @@
 }
 
 .control {
+  composes: focusable from './Focus.module.css';
   min-height: 2.75rem;
   padding: 0.5rem 0.75rem;
   border: 1px solid var(--color-border, rgb(127 127 127 / 35%));

@@ -9,13 +9,14 @@
 
 .state p {
   margin: 0;
+  overflow-wrap: anywhere;
 }
 
 .spinner {
   width: 2.5rem;
   height: 2.5rem;
   border: 0.25rem solid var(--color-border, rgb(127 127 127 / 35%));
-  border-top-color: var(--color-accent, currentColor);
+  border-top-color: var(--color-primary, currentColor);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
