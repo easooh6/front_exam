@@ -1,0 +1,16 @@
+.button {
+  flex-shrink: 0;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border: 1px solid var(--color-border, rgb(127 127 127 / 35%));
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text-muted, GrayText);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.button[aria-pressed='true'] {
+  border-color: var(--color-danger, currentColor);
+  color: var(--color-danger, crimson);
+}

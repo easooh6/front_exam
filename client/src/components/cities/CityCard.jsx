@@ -2,15 +2,10 @@ import { memo } from 'react'
 import { Link } from 'react-router-dom'
 import { usePreferences } from '../../context/PreferencesContext.jsx'
 import { getIconUrl } from '../../utils/cities.jsx'
+import FavoriteButton from './FavoriteButton.jsx'
 import styles from './CityCard.module.css'
 
 const ICON_SIZE_PX = 64
-const FAVORITE_SYMBOL = '♥'
-
-function getFavoriteLabel(name, isFavorite) {
-  if (isFavorite) return `Убрать ${name} из избранного`
-  return `Добавить ${name} в избранное`
-}
 
 function CityCard({ city, isFavorite, onToggleFavorite }) {
   const { formatTemp } = usePreferences()
@@ -24,15 +19,7 @@ function CityCard({ city, isFavorite, onToggleFavorite }) {
             {name}
           </Link>
         </h2>
-        <button
-          className={styles.favorite}
-          type="button"
-          aria-pressed={isFavorite}
-          aria-label={getFavoriteLabel(name, isFavorite)}
-          onClick={() => onToggleFavorite(id)}
-        >
-          {FAVORITE_SYMBOL}
-        </button>
+        <FavoriteButton cityId={id} name={name} isFavorite={isFavorite} onToggleFavorite={onToggleFavorite} />
       </div>
       <p className={styles.country}>{country}</p>
       <div className={styles.weather}>
