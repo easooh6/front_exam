@@ -1,5 +1,10 @@
 import { cached } from './cache';
-import { getCityDirect, getCityInfo, getCityReverse } from './openWeather';
+import {
+  getCityDirect,
+  getCityInfo,
+  getCityReverse,
+  getForecast,
+} from './openWeather';
 
 function coordsKey(lat, lon) {
   return `${lat.toFixed(2)}:${lon.toFixed(2)}`;
@@ -8,6 +13,12 @@ function coordsKey(lat, lon) {
 export function getCurrentWeather(lat, lon) {
   return cached(`weather:coords:${coordsKey(lat, lon)}`, () =>
     getCityInfo(lat, lon)
+  );
+}
+
+export function getDailyForecast(lat, lon) {
+  return cached(`forecast:coords:${coordsKey(lat, lon)}`, () =>
+    getForecast(lat, lon)
   );
 }
 

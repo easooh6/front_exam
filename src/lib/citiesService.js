@@ -1,5 +1,5 @@
 import catalog from '@/src/data/cities.json';
-import { getCurrentWeather } from './weatherService';
+import { getCurrentWeather, getDailyForecast } from './weatherService';
 
 function toCatalogWeather({ temperature, humidity, pressure, description, icon }) {
   return { temperature, humidity, pressure, description, icon };
@@ -8,6 +8,17 @@ function toCatalogWeather({ temperature, humidity, pressure, description, icon }
 async function withWeather(city) {
   const weather = await getCurrentWeather(city.lat, city.lon);
   return { ...city, weather: toCatalogWeather(weather) };
+}
+
+export async function getCityDetails(id) {
+  const city = catalog.find((entry) => entry.id === id);
+  if (!city) return null;
+
+  const [cityWithWeather, forecast] = await Promise.all([
+    withWeather(city),
+    getDailyForecast(city.lat, city.lon),
+  ]);
+  return { ...cityWithWeather, forecast };
 }
 
 export async function getCitiesWithWeather() {

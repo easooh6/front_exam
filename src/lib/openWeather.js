@@ -1,3 +1,5 @@
+import { pickDailyPoints } from './dailyForecast';
+
 const REQUEST_TIMEOUT_MS = 10_000;
 
 export class WeatherApiError extends Error {
@@ -66,6 +68,18 @@ async function request(path, params, label) {
   return response.json();
 }
 
+function getCondition({ weather }) {
+  const [condition] = weather ?? [];
+  return {
+    description: condition?.description ?? null,
+    icon: condition?.icon ?? null,
+  };
+}
+
+function toForecastDay(point) {
+  return { dt: point.dt, temperature: point.main.temp, ...getCondition(point) };
+}
+
 export async function getCityDirect(city, countryCode, limit = 1) {
   const data = await request(
     '/geo/1.0/direct',
@@ -94,14 +108,21 @@ export async function getCityInfo(lat, lon) {
     { lat, lon, units: 'metric' },
     'city info'
   );
-  const [condition] = data.weather ?? [];
   return {
     latitude: data.coord.lat,
     longitude: data.coord.lon,
     temperature: data.main.temp,
     humidity: data.main.humidity,
     pressure: data.main.pressure,
-    description: condition?.description ?? null,
-    icon: condition?.icon ?? null,
+    ...getCondition(data),
   };
+}
+
+export async function getForecast(lat, lon) {
+  const data = await request(
+    '/data/2.5/forecast',
+    { lat, lon, units: 'metric' },
+    'forecast'
+  );
+  return pickDailyPoints(data.list, data.city.timezone).map(toForecastDay);
 }
