@@ -1,42 +1,42 @@
 # Weather Atlas
 
-SPA с погодой по городам мира: каталог с поиском и фильтрами, прогноз на 5 дней, избранное и свои города.
+A single-page app with the weather of cities around the world: a catalog with search and filters, a 5-day forecast, favorites and your own cities.
 
-**Демо:** https://front-exams.vercel.app (API: https://frontexams.vercel.app/api/cities)
+**Live demo:** https://front-exams.vercel.app (API: https://frontexams.vercel.app/api/cities)
 
-## Зачем
+## Why
 
-Погода по многим городам собрана на одной странице. Города можно искать, фильтровать по региону и сортировать по температуре или влажности. Любимые и добавленные вручную города всегда под рукой.
+The weather of many cities is collected on one page. Cities can be searched, filtered by region and sorted by temperature or humidity. Favorite cities and cities you added yourself are always at hand.
 
-Для кого:
-- для тех, кто выбирает, куда поехать, и сравнивает погоду в нескольких городах;
-- для тех, у кого родные, коллеги или командировки в разных городах и часовых поясах;
-- для пользователей клавиатуры и скринридеров: приложение проходится без мыши, есть контрастная тема.
+Who it is for:
+- people choosing where to travel and comparing the weather in several cities;
+- people whose family, colleagues or business trips are spread across different cities and time zones;
+- keyboard and screen reader users: the whole app works without a mouse, and there is a high-contrast theme.
 
-## Скриншоты
+## Screenshots
 
-| Главная | Каталог |
+| Home | Catalog |
 |---|---|
-| ![Главная страница](docs/screenshots/home.png) | ![Каталог городов](docs/screenshots/cities.png) |
+| ![Home page](docs/screenshots/home.png) | ![City catalog](docs/screenshots/cities.png) |
 
-| Детали города | Форма с ошибкой |
+| City details | Form with errors |
 |---|---|
-| ![Погода и прогноз для Алматы](docs/screenshots/city-details.png) | ![Форма добавления города](docs/screenshots/form.png) |
+| ![Weather and forecast for Almaty](docs/screenshots/city-details.png) | ![Add a city form](docs/screenshots/form.png) |
 
-| Тёмная тема | Высокий контраст |
+| Dark theme | High contrast |
 |---|---|
-| ![Каталог в тёмной теме](docs/screenshots/cities-dark.png) | ![Каталог в контрастной теме](docs/screenshots/cities-contrast.png) |
+| ![Catalog in the dark theme](docs/screenshots/cities-dark.png) | ![Catalog in the high-contrast theme](docs/screenshots/cities-contrast.png) |
 
-| Телефон, 360 px | Меню на телефоне |
+| Phone, 360 px | Menu on a phone |
 |---|---|
-| ![Каталог на телефоне](docs/screenshots/mobile.png) | ![Открытое меню на телефоне](docs/screenshots/mobile-menu.png) |
+| ![Catalog on a phone](docs/screenshots/mobile.png) | ![Open menu on a phone](docs/screenshots/mobile-menu.png) |
 
-## Установка и запуск
+## Setup and run
 
-Нужен Node.js 20.19+ или 22.12+ и бесплатный ключ OpenWeather.
+You need Node.js 20.19+ or 22.12+ and a free OpenWeather API key.
 
-1. Ключ: зарегистрируйтесь на https://home.openweathermap.org/users/sign_up, ключ появится в разделе **API keys**. Новый ключ начинает работать не сразу, иногда через пару часов.
-2. Зависимости и настройки:
+1. API key: sign up at https://home.openweathermap.org/users/sign_up, the key appears under **API keys**. A new key does not work right away; it can take a couple of hours.
+2. Dependencies and settings:
    ```bash
    git clone https://github.com/easooh6/front_exam.git
    cd front_exam
@@ -44,107 +44,107 @@ SPA с погодой по городам мира: каталог с поиск
    npm --prefix client install
    cp .env.example .env
    ```
-   В `.env` впишите ключ в `WEATHER_API=`. `REDIS_URL` можно оставить пустым: без него кэш просто выключен.
-3. Запуск в двух терминалах:
+   Put the key into `WEATHER_API=` in `.env`. `REDIS_URL` can stay empty: without it the cache is simply off.
+3. Run in two terminals:
    ```bash
-   npm run dev          # API на http://localhost:3000
-   npm run dev:client   # клиент на http://localhost:5173
+   npm run dev          # API on http://localhost:3000
+   npm run dev:client   # client on http://localhost:5173
    ```
-   Откройте http://localhost:5173. Клиент обращается к `/api`, Vite проксирует запросы на порт 3000.
+   Open http://localhost:5173. The client calls `/api`, and Vite proxies these requests to port 3000.
 
-**Без ключа и без сервера.** Создайте `client/.env.local` со строкой `VITE_USE_MOCKS=true` и запустите только `npm run dev:client` (или `npm --prefix client start`). Данные возьмутся из `client/src/mocks`.
+**Without a key and without the server.** Create `client/.env.local` with the line `VITE_USE_MOCKS=true` and run only `npm run dev:client` (or `npm --prefix client start`). The data then comes from `client/src/mocks`.
 
-### Переменные окружения
+### Environment variables
 
-| Где | Переменная | Зачем |
+| Where | Variable | Purpose |
 |---|---|---|
-| `.env` | `WEATHER_API` | ключ OpenWeather, только на сервере |
-| `.env` | `WEATHER_URL` | адрес OpenWeather, по умолчанию `http://api.openweathermap.org` |
-| `.env` | `REDIS_URL` | необязательно: кэш ответов в Redis |
-| `.env` | `WEATHER_CACHE_TTL` | время жизни кэша в секундах, по умолчанию 1200 |
-| `.env` | `CLIENT_ORIGIN` | адрес клиента для CORS, по умолчанию `*` |
-| `client/.env.local` | `VITE_API_URL` | адрес API, если он на другом домене; локально пусто |
-| `client/.env.local` | `VITE_USE_MOCKS` | `true` — работать на моках без сервера |
+| `.env` | `WEATHER_API` | OpenWeather key, server only |
+| `.env` | `WEATHER_URL` | OpenWeather address, `http://api.openweathermap.org` by default |
+| `.env` | `REDIS_URL` | optional: cache responses in Redis |
+| `.env` | `WEATHER_CACHE_TTL` | cache lifetime in seconds, 1200 by default |
+| `.env` | `CLIENT_ORIGIN` | client address for CORS, `*` by default |
+| `client/.env.local` | `VITE_API_URL` | API address if it is on another domain; empty locally |
+| `client/.env.local` | `VITE_USE_MOCKS` | `true` to work on mock data without the server |
 
-Ключ никогда не попадает в клиент: все переменные `VITE_*` оказываются в бандле, поэтому ключа среди них нет.
+The key never reaches the client: every `VITE_*` variable ends up in the bundle, so the key is not one of them.
 
-## Команды
+## Commands
 
-| Команда | Что делает |
+| Command | What it does |
 |---|---|
-| `npm test` | все тесты клиента (Vitest + React Testing Library), из корня или из `client/` |
-| `npm run lint:client` | проверка на файлы `.js` и комментарии, затем ESLint |
-| `npm run build` | сборка сервера (Next.js) |
-| `npm --prefix client run build` | сборка клиента в `client/dist` |
+| `npm test` | all client tests (Vitest + React Testing Library), from the root or from `client/` |
+| `npm run lint:client` | checks for `.js` files and comments, then runs ESLint |
+| `npm run build` | builds the server (Next.js) |
+| `npm --prefix client run build` | builds the client into `client/dist` |
 
-## Тесты
+## Tests
 
-20 тестов в 11 файлах, запускаются одной командой `npm test`.
+20 tests in 11 files, run with one command: `npm test`.
 
-| Вид | Что проверяют |
+| Kind | What they check |
 |---|---|
-| unit | `filterCities`, `sortCities`, `useDebounce`, `useLocalStorage`, сообщения об ошибках API-клиента |
-| component | `CityCard`, `ThemeToggle`, `NotFoundPage`, `App` (меню и 404 на неизвестном маршруте) |
-| user interaction | поиск в каталоге, форма добавления города, модальное окно очистки избранного |
+| unit | `filterCities`, `sortCities`, `useDebounce`, `useLocalStorage`, API client error messages |
+| component | `CityCard`, `ThemeToggle`, `NotFoundPage`, `App` (menu and 404 on an unknown route) |
+| user interaction | catalog search, the add-a-city form, the clear-favorites dialog |
 
-## Маршруты
+## Routes
 
-| Путь | Страница | Что на ней |
+| Path | Page | What is on it |
 |---|---|---|
-| `/` | Главная | погода по геолокации, до 3 избранных городов |
-| `/cities` | Города | поиск, фильтр по региону, сортировка |
-| `/cities/:id` | Город | текущая погода и прогноз на 5 дней |
-| `/favorites` | Избранное | отмеченные города, «Мои города», очистка с подтверждением |
-| `/add` | Добавить город | форма с проверкой полей |
-| `/settings` | Настройки | тема и единицы температуры |
-| `*` | 404 | сообщение и ссылка на главную |
+| `/` | Home | weather by geolocation, up to 3 favorite cities |
+| `/cities` | Cities | search, region filter, sorting |
+| `/cities/:id` | City | current weather and a 5-day forecast |
+| `/favorites` | Favorites | marked cities, My cities, clearing with confirmation |
+| `/add` | Add a city | form with field validation |
+| `/settings` | Settings | color theme and temperature units |
+| `*` | 404 | message and a link to the home page |
 
 ## API
 
-Свой сервер на Next.js (`app/api`) ходит в OpenWeather и прячет ключ. Ошибки всегда приходят как `{ "message": "..." }` с кодом 400, 404, 500, 502 или 504.
+Our own Next.js server (`app/api`) calls OpenWeather and keeps the key hidden. Errors always come as `{ "message": "..." }` with status 400, 404, 500, 502 or 504.
 
-| Запрос | Ответ |
+| Request | Response |
 |---|---|
-| `GET /api/cities` | 24 города каталога с текущей погодой: `id`, `name`, `country`, `region`, `lat`, `lon`, `weather` |
-| `GET /api/cities/:id` | город, текущая погода и `forecast`: 5 дней, по одной точке на местный полдень; неизвестный `id` → 404 |
-| `GET /api/weather?city=Almaty&country=KZ` | погода по названию города, имя города каноническое из геокодера |
-| `GET /api/weather?lat=43.24&lon=76.89` | погода по координатам; над океаном `city: null` |
+| `GET /api/cities` | the 24 catalog cities with current weather: `id`, `name`, `country`, `region`, `lat`, `lon`, `weather` |
+| `GET /api/cities/:id` | the city, its current weather and `forecast`: 5 days, one point per local noon; an unknown `id` returns 404 |
+| `GET /api/weather?city=Almaty&country=KZ` | weather by city name; the city name is the canonical one from the geocoder |
+| `GET /api/weather?lat=43.24&lon=76.89` | weather by coordinates; over the ocean `city` is `null` |
 
-Внешний API — [OpenWeather](https://openweathermap.org/api): `/geo/1.0/direct` и `/geo/1.0/reverse` (геокодер), `/data/2.5/weather` (текущая погода), `/data/2.5/forecast` (прогноз на 5 дней с шагом 3 часа). Иконки: `https://openweathermap.org/img/wn/{icon}@2x.png`.
+External API: [OpenWeather](https://openweathermap.org/api) — `/geo/1.0/direct` and `/geo/1.0/reverse` (geocoding), `/data/2.5/weather` (current weather), `/data/2.5/forecast` (5-day forecast in 3-hour steps). Icons: `https://openweathermap.org/img/wn/{icon}@2x.png`.
 
-## Деплой
+## Deployment
 
-Два проекта на Vercel из одного репозитория:
-- **сервер**: корень репозитория, переменные `WEATHER_API` и `CLIENT_ORIGIN`;
-- **клиент**: Root Directory `client`, переменная `VITE_API_URL=https://frontexams.vercel.app`. В `client/vercel.json` все пути переписываются на `index.html`, поэтому прямой заход на `/cities/almaty` и обновление страницы работают.
+Two Vercel projects from one repository:
+- **server**: the repository root, variables `WEATHER_API` and `CLIENT_ORIGIN`;
+- **client**: Root Directory `client`, variable `VITE_API_URL=https://frontexams.vercel.app`. `client/vercel.json` rewrites every path to `index.html`, so opening `/cities/almaty` directly and reloading the page work.
 
-## Требования
+## Requirements
 
-| Требование | Где реализовано | Кто |
+| Requirement | Where | Who |
 |---|---|---|
-| F1. Компоненты по папкам | 21 компонент в `components/`: `layout`, `ui`, `cities`, `status`, `favorites`, `home` | оба |
-| F2. Поиск, фильтр, сортировка, избранное | `CitiesPage`, `FilterBar`; `FavoritesPage` | Игорь; Андрей |
-| F3. Эффекты с очисткой | `useFetch` (отмена запроса), `useDebounce` (таймер); `ThemeContext` (matchMedia), `NavMenu` (keydown), `LocalWeather` (интервал) | Игорь; Андрей |
-| F4. Context | `ThemeContext`, `PreferencesContext`, `FavoritesContext` | Андрей |
-| F5. Маршруты, 404, меню | `App`, `NavMenu`, `NotFoundPage` | Андрей |
-| F6. Форма | `AddCityPage`, `utils/validation` | Андрей |
-| F7. REST, загрузка, ошибка, пустой результат | `app/api`, `weatherApi`, `StatusView` | Игорь |
-| F8. Свои хуки в нескольких местах | `useFetch` в 5 местах; `useLocalStorage` в 3 контекстах | Игорь; Андрей |
-| F9. Оптимизации | `memo`, `useMemo`, debounce; `lazy`, `useCallback` и `useMemo` в контекстах | Игорь; Андрей |
-| F10. Продвинутые паттерны | render props в `StatusView`; compound components в `Modal` | Игорь; Андрей |
-| F11. 360 / 768 / 1280 px | CSS Grid в каталоге; бургер-меню, формы, избранное | Игорь; Андрей |
-| F12. Доступность | темы с контрастом текста от 4.5:1, skip-link, видимый фокус, управление с клавиатуры | оба |
+| F1. Components in folders | 21 components in `components/`: `layout`, `ui`, `cities`, `status`, `favorites`, `home` | both |
+| F2. Search, filter, sorting, favorites | `CitiesPage`, `FilterBar`; `FavoritesPage` | Igor; Andrey |
+| F3. Effects with cleanup | `useFetch` (request abort), `useDebounce` (timer); `ThemeContext` (matchMedia), `NavMenu` (keydown), `LocalWeather` (interval) | Igor; Andrey |
+| F4. Context | `ThemeContext`, `PreferencesContext`, `FavoritesContext` | Andrey |
+| F5. Routes, 404, menu | `App`, `NavMenu`, `NotFoundPage` | Andrey |
+| F6. Form | `AddCityPage`, `utils/validation` | Andrey |
+| F7. REST, loading, error, empty states | `app/api`, `weatherApi`, `StatusView` | Igor |
+| F8. Custom hooks used in several places | `useFetch` in 5 places; `useLocalStorage` in 3 contexts | Igor; Andrey |
+| F9. Optimizations | `memo`, `useMemo`, debounce; `lazy`, `useCallback` and `useMemo` in contexts | Igor; Andrey |
+| F10. Advanced patterns | render props in `StatusView`; compound components in `Modal` | Igor; Andrey |
+| F11. 360 / 768 / 1280 px | CSS Grid in the catalog; burger menu, forms, favorites | Igor; Andrey |
+| F12. Accessibility | themes with text contrast of 4.5:1 and above, skip link, visible focus, keyboard control | both |
 
-Lighthouse Accessibility: 100 на `/`, `/cities`, `/cities/almaty`, `/favorites`, `/add` и `/settings` в светлой, тёмной и контрастной темах.
+Lighthouse Accessibility: 100 on `/`, `/cities`, `/cities/almaty`, `/favorites`, `/add` and `/settings` in the light, dark and high-contrast themes.
 
-## Библиотеки и благодарности
+## Libraries and credits
 
-- Клиент: [React](https://react.dev), [Vite](https://vite.dev), [React Router](https://reactrouter.com)
-- Тесты: [Vitest](https://vitest.dev), [React Testing Library](https://testing-library.com)
-- Сервер: [Next.js](https://nextjs.org), [ioredis](https://github.com/redis/ioredis), [zod](https://zod.dev)
-- Данные и иконки погоды: [OpenWeather](https://openweathermap.org)
+- Client: [React](https://react.dev), [Vite](https://vite.dev), [React Router](https://reactrouter.com)
+- Tests: [Vitest](https://vitest.dev), [React Testing Library](https://testing-library.com)
+- Server: [Next.js](https://nextjs.org), [ioredis](https://github.com/redis/ioredis), [zod](https://zod.dev)
+- Weather data and icons: [OpenWeather](https://openweathermap.org)
 
-## Кто за что отвечал
+## Who did what
 
-- **Игорь:** каркас клиента (Vite, роутер, тесты, линтер), сервер на Next.js (каталог городов, детали с прогнозом, CORS, работа без Redis), API-клиент и `useFetch`, `StatusView`, каталог с поиском, фильтром и сортировкой, страница города, адаптивная сетка, тесты каталога, деплой на Vercel, README.
-- **Андрей:** первая версия бэкенда с кэшем в Redis, темы и базовые стили, контексты и `useLocalStorage`, шапка, меню и навигация, UI-компоненты и модальное окно, главная, избранное, форма, настройки, 404.
+- **Igor:** client scaffold (Vite, router, tests, linter), the Next.js server (city catalog, details with forecast, CORS, running without Redis), the API client and `useFetch`, `StatusView`, the catalog with search, filter and sorting, the city page, the responsive grid, catalog tests, Vercel deployment, README, English interface.
+- **Andrey:** the first backend version with a Redis cache, themes and base styles, contexts and `useLocalStorage`, header, menu and navigation, UI components and the modal dialog, home, favorites, form, settings and 404 pages.
