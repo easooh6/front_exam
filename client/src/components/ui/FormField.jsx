@@ -1,4 +1,5 @@
 import { Children, cloneElement } from 'react'
+import styles from './FormField.module.css'
 
 export default function FormField({ id, label, error, hint, children }) {
   const errorId = `${id}-error`
@@ -11,11 +12,15 @@ export default function FormField({ id, label, error, hint, children }) {
   })
 
   return (
-    <div>
-      <label htmlFor={id}>{label}</label>
+    <div className={styles.field}>
+      <label className={styles.label} htmlFor={id}>{label}</label>
       {control}
-      {hint ? <p id={hintId}>{hint}</p> : null}
-      {error ? <p id={errorId} role="alert">{error}</p> : null}
+      {hint ? <p className={styles.hint} id={hintId}>{hint}</p> : null}
+      {error ? (
+        <p className={styles.error} id={errorId} role="alert">
+          {error}
+        </p>
+      ) : null}
     </div>
   )
 }
