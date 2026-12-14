@@ -5,11 +5,21 @@ const API_BASE_URL = import.meta.env.VITE_API_URL ?? ''
 const USE_MOCKS = import.meta.env.VITE_USE_MOCKS === 'true'
 const CITIES_PATH = '/api/cities'
 const WEATHER_PATH = '/api/weather'
-const REQUEST_FAILED_MESSAGE = 'Request failed'
 const MOCK_DELAY_MS = 300
 const NOT_FOUND_STATUS = 404
-const CITY_NOT_FOUND_MESSAGE = 'City not found'
+const NETWORK_ERROR_STATUS = 0
 const ABORT_ERROR_NAME = 'AbortError'
+const CITY_NOT_FOUND_MESSAGE = 'City not found'
+const NETWORK_ERROR_MESSAGE = 'Cannot reach the server. Check your connection and try again.'
+const DEFAULT_ERROR_MESSAGE = 'Could not load the data. Please try again.'
+const ERROR_MESSAGES_BY_STATUS = {
+  400: 'The request is invalid.',
+  404: CITY_NOT_FOUND_MESSAGE,
+  429: 'Too many requests. Wait a minute and try again.',
+  500: 'The weather service is temporarily unavailable. Please try later.',
+  502: 'The weather service is temporarily unavailable. Please try later.',
+  504: 'The weather service did not respond in time. Please try later.',
+}
 
 export class ApiError extends Error {
   constructor(message, status) {
@@ -19,18 +29,22 @@ export class ApiError extends Error {
   }
 }
 
-async function readErrorMessage(response) {
+function getErrorMessage(status) {
+  return ERROR_MESSAGES_BY_STATUS[status] ?? DEFAULT_ERROR_MESSAGE
+}
+
+async function fetchOrThrowNetworkError(url, signal) {
   try {
-    const body = await response.json()
-    return body?.message || REQUEST_FAILED_MESSAGE
-  } catch {
-    return REQUEST_FAILED_MESSAGE
+    return await fetch(url, { signal })
+  } catch (error) {
+    if (error.name === ABORT_ERROR_NAME) throw error
+    throw new ApiError(NETWORK_ERROR_MESSAGE, NETWORK_ERROR_STATUS)
   }
 }
 
 async function request(path, { signal } = {}) {
-  const response = await fetch(`${API_BASE_URL}${path}`, { signal })
-  if (!response.ok) throw new ApiError(await readErrorMessage(response), response.status)
+  const response = await fetchOrThrowNetworkError(`${API_BASE_URL}${path}`, signal)
+  if (!response.ok) throw new ApiError(getErrorMessage(response.status), response.status)
   return response.json()
 }
 

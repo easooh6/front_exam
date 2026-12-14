@@ -6,7 +6,7 @@ const MS_IN_SECOND = 1000
 const ICON_SIZE_PX = 64
 const ISO_DATE_LENGTH = 'YYYY-MM-DD'.length
 
-const DAY_FORMATTER = new Intl.DateTimeFormat('ru-RU', {
+const DAY_FORMATTER = new Intl.DateTimeFormat('en-US', {
   weekday: 'short',
   day: 'numeric',
   month: 'short',

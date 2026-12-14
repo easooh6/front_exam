@@ -5,11 +5,11 @@ import styles from './NavMenu.module.css'
 const ESCAPE_KEY = 'Escape'
 
 const MENU_ITEMS = [
-  { to: '/', label: 'Главная' },
-  { to: '/cities', label: 'Города' },
-  { to: '/favorites', label: 'Избранное' },
-  { to: '/add', label: 'Добавить' },
-  { to: '/settings', label: 'Настройки' },
+  { to: '/', label: 'Home' },
+  { to: '/cities', label: 'Cities' },
+  { to: '/favorites', label: 'Favorites' },
+  { to: '/add', label: 'Add city' },
+  { to: '/settings', label: 'Settings' },
 ]
 
 export default function NavMenu() {
@@ -29,7 +29,7 @@ export default function NavMenu() {
   }, [isOpen])
 
   return (
-    <nav className={styles.nav} aria-label="Основное меню">
+    <nav className={styles.nav} aria-label="Main menu">
       <button
         className={styles.burger}
         type="button"
@@ -38,7 +38,7 @@ export default function NavMenu() {
         aria-controls={listId}
         onClick={() => setIsOpen((previous) => !previous)}
       >
-        Меню
+        Menu
       </button>
       <ul className={isOpen ? `${styles.list} ${styles.open}` : styles.list} id={listId}>
         {MENU_ITEMS.map(({ to, label }) => (

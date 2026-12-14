@@ -35,7 +35,7 @@ function CityDetails({ city }) {
         <WeatherStats humidity={weather.humidity} pressure={weather.pressure} />
       </div>
       <section aria-labelledby={forecastHeadingId}>
-        <h2 id={forecastHeadingId}>Прогноз на 5 дней</h2>
+        <h2 id={forecastHeadingId}>5-day forecast</h2>
         <ForecastList forecast={forecast} />
       </section>
     </article>
@@ -51,7 +51,7 @@ export default function CityDetailsPage() {
   return (
     <>
       {isNotFound ? (
-        <h1>Город не найден</h1>
+        <h1>City not found</h1>
       ) : (
         <StatusView loading={loading} error={error} onRetry={reload}>
           {() => <CityDetails city={city} />}
@@ -59,7 +59,7 @@ export default function CityDetailsPage() {
       )}
       <p>
         <Link className={styles.back} to="/cities">
-          ← Ко всем городам
+          ← All cities
         </Link>
       </p>
     </>

@@ -22,7 +22,7 @@ export default function LocalWeather({ lat, lon }) {
     <StatusView loading={loading} error={error} onRetry={reload}>
       {() => (
         <div className={styles.weather}>
-          <h3 className={styles.city}>{weather.city ?? 'Ваше местоположение'}</h3>
+          <h3 className={styles.city}>{weather.city ?? 'Your location'}</h3>
           <p className={styles.temperature}>{formatTemp(weather.temperature)}</p>
           <WeatherStats humidity={weather.humidity} pressure={weather.pressure} />
         </div>

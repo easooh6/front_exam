@@ -4,16 +4,16 @@ import UnitsToggle from '../components/ui/UnitsToggle.jsx'
 export default function SettingsPage() {
   return (
     <>
-      <h1>Настройки</h1>
+      <h1>Settings</h1>
       <section>
-        <h2>Тема оформления</h2>
+        <h2>Color theme</h2>
         <ThemeToggle />
       </section>
       <section>
-        <h2>Единицы температуры</h2>
+        <h2>Temperature units</h2>
         <UnitsToggle />
       </section>
-      <p>Настройки сохраняются в этом браузере.</p>
+      <p>Settings are saved in this browser.</p>
     </>
   )
 }

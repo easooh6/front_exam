@@ -17,18 +17,18 @@ it('opens the dialog, runs the action and closes', async () => {
   const handleConfirm = vi.fn()
   render(
     <Modal>
-      <Modal.Trigger>Очистить всё</Modal.Trigger>
-      <Modal.Content title="Очистить избранное?">
-        <Modal.Close onClick={handleConfirm}>Да</Modal.Close>
+      <Modal.Trigger>Clear all</Modal.Trigger>
+      <Modal.Content title="Clear favorites?">
+        <Modal.Close onClick={handleConfirm}>Yes</Modal.Close>
       </Modal.Content>
     </Modal>,
   )
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
 
-  await user.click(screen.getByRole('button', { name: 'Очистить всё' }))
-  expect(screen.getByRole('dialog', { name: 'Очистить избранное?' })).toBeInTheDocument()
+  await user.click(screen.getByRole('button', { name: 'Clear all' }))
+  expect(screen.getByRole('dialog', { name: 'Clear favorites?' })).toBeInTheDocument()
 
-  await user.click(screen.getByRole('button', { name: 'Да' }))
+  await user.click(screen.getByRole('button', { name: 'Yes' }))
   expect(handleConfirm).toHaveBeenCalledOnce()
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
 })

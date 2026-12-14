@@ -3,8 +3,8 @@ import styles from './FavoriteButton.module.css'
 const FAVORITE_SYMBOL = '♥'
 
 function getFavoriteLabel(name, isFavorite) {
-  if (isFavorite) return `Убрать ${name} из избранного`
-  return `Добавить ${name} в избранное`
+  if (isFavorite) return `Remove ${name} from favorites`
+  return `Add ${name} to favorites`
 }
 
 export default function FavoriteButton({ cityId, name, isFavorite, onToggleFavorite }) {

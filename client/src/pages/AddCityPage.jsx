@@ -21,7 +21,7 @@ export default function AddCityPage() {
 
   const errors = validateAddCity(values)
   const isValid = Object.keys(errors).length === 0
-  const cityError = notFound ? 'Город не найден' : touched.city && errors.city
+  const cityError = notFound ? 'City not found' : touched.city && errors.city
 
   const handleChange = (event) => {
     const { name, value } = event.target
@@ -61,13 +61,13 @@ export default function AddCityPage() {
   if (savedCity) {
     return (
       <>
-        <h1>Добавить город</h1>
-        <p role="status">Город {savedCity} добавлен в «Мои города».</p>
+        <h1>Add a city</h1>
+        <p role="status">{savedCity} was added to My cities.</p>
         <div className={styles.actions}>
           <Button autoFocus onClick={handleAddAnother}>
-            Добавить ещё
+            Add another
           </Button>
-          <Link to="/favorites">Перейти в избранное</Link>
+          <Link to="/favorites">Go to favorites</Link>
         </div>
       </>
     )
@@ -75,29 +75,29 @@ export default function AddCityPage() {
 
   return (
     <>
-      <h1>Добавить город</h1>
+      <h1>Add a city</h1>
       <form className={styles.form} noValidate onSubmit={handleSubmit}>
-        <FormField id="city" label="Город" error={cityError} hint="Например, Astana">
+        <FormField id="city" label="City" error={cityError} hint="For example, Astana">
           <input name="city" value={values.city} onChange={handleChange} onBlur={handleBlur} />
         </FormField>
         <FormField
           id="country"
-          label="Код страны"
+          label="Country code"
           error={touched.country && errors.country}
-          hint="Две латинские буквы, например KZ"
+          hint="Two Latin letters, for example KZ"
         >
           <input name="country" value={values.country} onChange={handleChange} onBlur={handleBlur} />
         </FormField>
-        <FormField id="note" label="Заметка" error={touched.note && errors.note} hint="Необязательно, до 200 символов">
+        <FormField id="note" label="Note" error={touched.note && errors.note} hint="Optional, up to 200 characters">
           <textarea name="note" rows={3} value={values.note} onChange={handleChange} onBlur={handleBlur} />
         </FormField>
         {requestFailed ? (
           <p className={styles.error} role="alert">
-            Не удалось проверить город. Попробуйте ещё раз.
+            Could not check the city. Please try again.
           </p>
         ) : null}
         <Button type="submit" disabled={!isValid || submitting}>
-          {submitting ? 'Проверяем…' : 'Добавить'}
+          {submitting ? 'Checking…' : 'Add city'}
         </Button>
       </form>
     </>

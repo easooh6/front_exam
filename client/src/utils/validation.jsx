@@ -7,9 +7,9 @@ export function validateAddCity({ city = '', country = '', note = '' } = {}) {
   const errors = {}
   const cityLength = city.trim().length
   if (cityLength < CITY_MIN_LENGTH || cityLength > CITY_MAX_LENGTH) {
-    errors.city = `Название города: от ${CITY_MIN_LENGTH} до ${CITY_MAX_LENGTH} символов`
+    errors.city = `City name: ${CITY_MIN_LENGTH} to ${CITY_MAX_LENGTH} characters`
   }
-  if (!COUNTRY_CODE_PATTERN.test(country.trim())) errors.country = 'Код страны: две латинские буквы'
-  if (note.length > MAX_NOTE_LENGTH) errors.note = `Не более ${MAX_NOTE_LENGTH} символов`
+  if (!COUNTRY_CODE_PATTERN.test(country.trim())) errors.country = 'Country code: two Latin letters'
+  if (note.length > MAX_NOTE_LENGTH) errors.note = `No more than ${MAX_NOTE_LENGTH} characters`
   return errors
 }

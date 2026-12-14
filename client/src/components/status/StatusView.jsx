@@ -1,9 +1,9 @@
 import Button from '../ui/Button.jsx'
 import styles from './StatusView.module.css'
 
-const DEFAULT_EMPTY_TEXT = 'Ничего не найдено'
-const LOADING_TEXT = 'Загрузка…'
-const RETRY_TEXT = 'Повторить'
+const DEFAULT_EMPTY_TEXT = 'Nothing found'
+const LOADING_TEXT = 'Loading…'
+const RETRY_TEXT = 'Try again'
 
 function LoadingState() {
   return (

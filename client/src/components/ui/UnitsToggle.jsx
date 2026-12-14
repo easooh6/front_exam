@@ -2,8 +2,8 @@ import { UNITS, usePreferences } from '../../context/PreferencesContext.jsx'
 import styles from './ThemeToggle.module.css'
 
 const UNIT_LABELS = {
-  metric: 'Цельсий, °C',
-  imperial: 'Фаренгейт, °F',
+  metric: 'Celsius, °C',
+  imperial: 'Fahrenheit, °F',
 }
 
 export default function UnitsToggle() {
@@ -11,7 +11,7 @@ export default function UnitsToggle() {
 
   return (
     <fieldset className={styles.group}>
-      <legend className="visually-hidden">Единицы температуры</legend>
+      <legend className="visually-hidden">Temperature units</legend>
       {UNITS.map((unit) => (
         <label className={styles.option} key={unit}>
           <input

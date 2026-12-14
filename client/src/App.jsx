@@ -14,13 +14,13 @@ const NotFoundPage = lazy(() => import('./pages/NotFoundPage.jsx'))
 const APP_TITLE = 'Weather Atlas'
 
 const PAGE_ROUTES = [
-  { path: '/', title: 'Главная', Page: HomePage },
-  { path: '/cities', title: 'Города', Page: CitiesPage },
-  { path: '/cities/:id', title: 'Погода в городе', Page: CityDetailsPage },
-  { path: '/favorites', title: 'Избранное', Page: FavoritesPage },
-  { path: '/add', title: 'Добавить город', Page: AddCityPage },
-  { path: '/settings', title: 'Настройки', Page: SettingsPage },
-  { path: '*', title: 'Страница не найдена', Page: NotFoundPage },
+  { path: '/', title: 'Home', Page: HomePage },
+  { path: '/cities', title: 'Cities', Page: CitiesPage },
+  { path: '/cities/:id', title: 'City weather', Page: CityDetailsPage },
+  { path: '/favorites', title: 'Favorites', Page: FavoritesPage },
+  { path: '/add', title: 'Add a city', Page: AddCityPage },
+  { path: '/settings', title: 'Settings', Page: SettingsPage },
+  { path: '*', title: 'Page not found', Page: NotFoundPage },
 ]
 
 function RoutePage({ title, Page }) {

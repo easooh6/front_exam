@@ -9,7 +9,7 @@ import CitiesPage from './CitiesPage.jsx'
 vi.mock('../api/weatherApi.jsx', () => ({ getCities: vi.fn() }))
 
 const SEARCH_QUERY = 'alm'
-const SEARCH_LABEL = 'Поиск города'
+const SEARCH_LABEL = 'Search cities'
 const CITY_HEADING_LEVEL = 2
 
 const getCityNames = () =>

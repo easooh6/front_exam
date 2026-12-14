@@ -5,7 +5,7 @@ import SortSelect from './SortSelect.jsx'
 import fieldStyles from './Field.module.css'
 import styles from './FilterBar.module.css'
 
-const ALL_REGIONS_LABEL = 'Все регионы'
+const ALL_REGIONS_LABEL = 'All regions'
 
 function preventSubmit(event) {
   event.preventDefault()
@@ -19,7 +19,7 @@ export default function FilterBar({ query, onQueryChange, region, onRegionChange
       <SearchInput value={query} onChange={onQueryChange} />
       <div className={fieldStyles.field}>
         <label className={fieldStyles.label} htmlFor={regionId}>
-          Регион
+          Region
         </label>
         <select
           className={fieldStyles.control}

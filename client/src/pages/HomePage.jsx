@@ -6,7 +6,7 @@ import Button from '../components/ui/Button.jsx'
 import { useFavorites } from '../context/FavoritesContext.jsx'
 
 const PREVIEW_LIMIT = 3
-const LOCATION_ERROR = 'Не удалось определить местоположение. Разрешите доступ в браузере или найдите город в каталоге.'
+const LOCATION_ERROR = 'Could not get your location. Allow location access in the browser or find the city in the catalog.'
 
 export default function HomePage() {
   const { favorites } = useFavorites()
@@ -36,33 +36,33 @@ export default function HomePage() {
 
   return (
     <>
-      <h1>Главная</h1>
+      <h1>Home</h1>
       <p>
-        Weather Atlas собирает погоду по городам мира в одном месте. Сравнивайте города в{' '}
-        <Link to="/cities">каталоге</Link>, отмечайте любимые и <Link to="/add">добавляйте свои</Link>.
+        Weather Atlas brings the weather of cities around the world into one place. Compare cities in the{' '}
+        <Link to="/cities">catalog</Link>, mark your favorites and <Link to="/add">add your own</Link>.
       </p>
 
       <section>
-        <h2>Погода рядом со мной</h2>
+        <h2>Weather near me</h2>
         <Button disabled={locating} onClick={handleLocate}>
-          {locating ? 'Определяем…' : 'Показать погоду'}
+          {locating ? 'Locating…' : 'Show weather'}
         </Button>
         {locationError ? <p role="alert">{locationError}</p> : null}
         {coords ? <LocalWeather lat={coords.lat} lon={coords.lon} /> : null}
       </section>
 
       <section>
-        <h2>Избранные города</h2>
+        <h2>Favorite cities</h2>
         {favorites.length > 0 ? (
           <>
             <FavoriteCities limit={PREVIEW_LIMIT} />
             <p>
-              <Link to="/favorites">Всё избранное</Link>
+              <Link to="/favorites">All favorites</Link>
             </p>
           </>
         ) : (
           <p>
-            Пока пусто. <Link to="/cities">Выбрать города в каталоге</Link>
+            Nothing here yet. <Link to="/cities">Pick cities in the catalog</Link>
           </p>
         )}
       </section>

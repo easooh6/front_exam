@@ -7,7 +7,7 @@ import CityCard from './CityCard.jsx'
 
 const [almaty] = cities
 const ALMATY_TEMPERATURE_TEXT = '-3 °C'
-const FAVORITE_BUTTON_NAME = /избранно/i
+const FAVORITE_BUTTON_NAME = /favorites/i
 
 function renderCard({ isFavorite = false, onToggleFavorite = vi.fn() } = {}) {
   renderWithProviders(<CityCard city={almaty} isFavorite={isFavorite} onToggleFavorite={onToggleFavorite} />)

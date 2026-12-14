@@ -21,8 +21,8 @@ export default function CustomCityCard({ customCity, onRemove }) {
       <StatusView loading={loading} error={error} onRetry={reload}>
         {() => <p className={styles.temperature}>{formatTemp(weather.temperature)}</p>}
       </StatusView>
-      <Button variant="secondary" aria-label={`Удалить ${city}`} onClick={() => onRemove(id)}>
-        Удалить
+      <Button variant="secondary" aria-label={`Remove ${city}`} onClick={() => onRemove(id)}>
+        Remove
       </Button>
     </article>
   )

@@ -9,10 +9,10 @@ beforeEach(() => localStorage.clear())
 it('marks the current theme and applies the chosen one', async () => {
   const user = userEvent.setup()
   renderWithProviders(<ThemeToggle />)
-  expect(screen.getByRole('radio', { name: 'Светлая' })).toBeChecked()
+  expect(screen.getByRole('radio', { name: 'Light' })).toBeChecked()
 
-  await user.click(screen.getByRole('radio', { name: 'Тёмная' }))
+  await user.click(screen.getByRole('radio', { name: 'Dark' }))
 
-  expect(screen.getByRole('radio', { name: 'Тёмная' })).toBeChecked()
+  expect(screen.getByRole('radio', { name: 'Dark' })).toBeChecked()
   expect(document.documentElement).toHaveAttribute('data-theme', 'dark')
 })
