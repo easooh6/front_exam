@@ -1,7 +1,6 @@
-import { createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState } from 'react'
+import { createContext, useContext, useId, useMemo, useRef } from 'react'
 import Button from './Button.jsx'
-
-const ESCAPE_KEY = 'Escape'
+import styles from './Modal.module.css'
 
 const ModalContext = createContext(null)
 
@@ -12,52 +11,43 @@ function useModalContext() {
 }
 
 export default function Modal({ children }) {
-  const [isOpen, setIsOpen] = useState(false)
+  const dialogRef = useRef(null)
   const titleId = useId()
-  const open = useCallback(() => setIsOpen(true), [])
-  const close = useCallback(() => setIsOpen(false), [])
-  const value = useMemo(() => ({ isOpen, open, close, titleId }), [isOpen, open, close, titleId])
+  const value = useMemo(() => ({ dialogRef, titleId }), [titleId])
 
   return <ModalContext.Provider value={value}>{children}</ModalContext.Provider>
 }
 
 function ModalTrigger({ children, ...rest }) {
-  const { open } = useModalContext()
+  const { dialogRef } = useModalContext()
   return (
-    <Button onClick={open} {...rest}>
+    <Button {...rest} onClick={() => dialogRef.current.showModal()}>
       {children}
     </Button>
   )
 }
 
 function ModalContent({ title, children }) {
-  const { isOpen, close, titleId } = useModalContext()
-  const dialogRef = useRef(null)
-
-  useEffect(() => {
-    if (!isOpen) return undefined
-    dialogRef.current?.focus()
-    const handleKeyDown = (event) => {
-      if (event.key === ESCAPE_KEY) close()
-    }
-    document.addEventListener('keydown', handleKeyDown)
-    return () => document.removeEventListener('keydown', handleKeyDown)
-  }, [isOpen, close])
-
-  if (!isOpen) return null
-
+  const { dialogRef, titleId } = useModalContext()
   return (
-    <div role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1} ref={dialogRef}>
-      <h2 id={titleId}>{title}</h2>
+    <dialog className={styles.dialog} ref={dialogRef} aria-labelledby={titleId}>
+      <h2 className={styles.title} id={titleId}>
+        {title}
+      </h2>
       {children}
-    </div>
+    </dialog>
   )
 }
 
-function ModalClose({ children, ...rest }) {
-  const { close } = useModalContext()
+function ModalClose({ children, variant = 'secondary', onClick, ...rest }) {
+  const { dialogRef } = useModalContext()
+  const handleClick = () => {
+    dialogRef.current.close()
+    onClick?.()
+  }
+
   return (
-    <Button variant="secondary" onClick={close} {...rest}>
+    <Button {...rest} variant={variant} onClick={handleClick}>
       {children}
     </Button>
   )
