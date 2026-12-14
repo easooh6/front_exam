@@ -11,6 +11,7 @@
   --color-on-danger: #ffffff;
   --color-focus: #8a3ffc;
   --color-border: #74859a;
+  --color-icon-bg: #7ba7d4;
 }
 
 [data-theme='dark'] {
@@ -25,6 +26,7 @@
   --color-on-danger: #0f1722;
   --color-focus: #ffd166;
   --color-border: #718399;
+  --color-icon-bg: #7ba7d4;
 }
 
 [data-theme='contrast'] {
@@ -39,4 +41,5 @@
   --color-on-danger: #000000;
   --color-focus: #00ffff;
   --color-border: #ffffff;
+  --color-icon-bg: #7ba7d4;
 }
