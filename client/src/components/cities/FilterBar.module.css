@@ -1,0 +1,17 @@
+.bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+@media (width >= 600px) {
+  .bar {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .bar > * {
+    flex: 1 1 12rem;
+  }
+}

@@ -3,8 +3,11 @@ import Redis from 'ioredis';
 const globalForRedis = globalThis;
 
 export function getRedis() {
+  const url = process.env.REDIS_URL;
+  if (!url) return null;
+
   if (!globalForRedis.redis) {
-    const client = new Redis(process.env.REDIS_URL || 'redis://localhost:6379', {
+    const client = new Redis(url, {
       maxRetriesPerRequest: 1,
       enableOfflineQueue: false,
     });

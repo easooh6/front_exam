@@ -1,0 +1,14 @@
+[
+  { "id": "almaty", "name": "Almaty", "country": "KZ", "region": "Asia", "lat": 43.24, "lon": 76.89,
+    "weather": { "temperature": -3.2, "humidity": 71, "pressure": 1024, "description": "light snow", "icon": "13d" } },
+  { "id": "london", "name": "London", "country": "GB", "region": "Europe", "lat": 51.51, "lon": -0.13,
+    "weather": { "temperature": 8.4, "humidity": 82, "pressure": 1011, "description": "overcast clouds", "icon": "04d" } },
+  { "id": "new-york", "name": "New York", "country": "US", "region": "Americas", "lat": 40.71, "lon": -74.01,
+    "weather": { "temperature": 2.1, "humidity": 55, "pressure": 1019, "description": "clear sky", "icon": "01d" } },
+  { "id": "nairobi", "name": "Nairobi", "country": "KE", "region": "Africa", "lat": -1.29, "lon": 36.82,
+    "weather": { "temperature": 24.6, "humidity": 48, "pressure": 1015, "description": "few clouds", "icon": "02d" } },
+  { "id": "sydney", "name": "Sydney", "country": "AU", "region": "Oceania", "lat": -33.87, "lon": 151.21,
+    "weather": { "temperature": 22.3, "humidity": 63, "pressure": 1017, "description": "scattered clouds", "icon": "03d" } },
+  { "id": "tokyo", "name": "Tokyo", "country": "JP", "region": "Asia", "lat": 35.68, "lon": 139.69,
+    "weather": { "temperature": 11.8, "humidity": 60, "pressure": 1022, "description": "light rain", "icon": "10d" } }
+]

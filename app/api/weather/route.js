@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
-import { WeatherApiError } from '@/src/lib/openWeather';
+import { errorResponse, handleRouteError } from '@/src/lib/apiResponse';
 import { getWeatherByCity, getWeatherByCoords } from '@/src/lib/weatherService';
 
 export const dynamic = 'force-dynamic';
@@ -20,17 +20,13 @@ const CitySchema = z.object({
     .toUpperCase(),
 });
 
-function error(message, status) {
-  return NextResponse.json({ message }, { status });
-}
-
 export async function GET(request) {
   const q = Object.fromEntries(request.nextUrl.searchParams);
 
   try {
     if (q.lat && q.lon) {
       const parsed = CoordsSchema.safeParse(q);
-      if (!parsed.success) return error('Invalid coordinates', 400);
+      if (!parsed.success) return errorResponse('Invalid coordinates', 400);
       return NextResponse.json(
         await getWeatherByCoords(parsed.data.lat, parsed.data.lon)
       );
@@ -38,19 +34,14 @@ export async function GET(request) {
 
     if (q.city && q.country) {
       const parsed = CitySchema.safeParse(q);
-      if (!parsed.success) return error('Invalid city/country', 400);
+      if (!parsed.success) return errorResponse('Invalid city/country', 400);
       return NextResponse.json(
         await getWeatherByCity(parsed.data.city, parsed.data.country)
       );
     }
 
-    return error('Pass lat & lon or city & country', 400);
+    return errorResponse('Pass lat & lon or city & country', 400);
   } catch (e) {
-    if (e instanceof WeatherApiError) {
-      console.error(e);
-      return error(e.message, e.status);
-    }
-    console.error(e);
-    return error('Internal server error', 500);
+    return handleRouteError(e);
   }
 }

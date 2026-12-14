@@ -1,0 +1,9 @@
+{
+  "forecast": [
+    { "dt": 1765454400, "temperature": -1.5, "description": "clear sky", "icon": "01d" },
+    { "dt": 1765540800, "temperature": -2.8, "description": "light snow", "icon": "13d" },
+    { "dt": 1765627200, "temperature": 0.4, "description": "few clouds", "icon": "02d" },
+    { "dt": 1765713600, "temperature": 1.9, "description": "scattered clouds", "icon": "03d" },
+    { "dt": 1765800000, "temperature": -0.7, "description": "overcast clouds", "icon": "04d" }
+  ]
+}

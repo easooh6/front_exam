@@ -1,0 +1,55 @@
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  color: var(--color-text, inherit);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.name {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.country {
+  margin: 0;
+  color: var(--color-text-muted, inherit);
+}
+
+.overview {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.current {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.temperature {
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: 600;
+}
+
+.back {
+  composes: focusable from '../components/cities/Focus.module.css';
+  color: var(--color-primary, inherit);
+}
+
+@media (width >= 600px) {
+  .overview {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2rem;
+  }
+}

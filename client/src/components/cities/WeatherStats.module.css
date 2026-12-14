@@ -1,0 +1,23 @@
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 0;
+}
+
+.item {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--color-border, rgb(127 127 127 / 35%));
+  border-radius: 0.5rem;
+  background: var(--color-surface, transparent);
+}
+
+.term {
+  color: var(--color-text-muted, inherit);
+}
+
+.value {
+  margin: 0;
+  color: var(--color-text, inherit);
+  font-weight: 600;
+}

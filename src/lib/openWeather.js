@@ -1,3 +1,5 @@
+import { pickDailyPoints } from './dailyForecast';
+
 const REQUEST_TIMEOUT_MS = 10_000;
 
 export class WeatherApiError extends Error {
@@ -33,7 +35,7 @@ function getConfig() {
   const baseUrl = process.env.WEATHER_URL || 'http://api.openweathermap.org';
   const apiKey = process.env.WEATHER_API;
   if (!apiKey) {
-    throw new WeatherApiError('WEATHER_API env variable is not set', 500);
+    throw new Error('WEATHER_API env variable is not set');
   }
   return { baseUrl, apiKey };
 }
@@ -66,6 +68,18 @@ async function request(path, params, label) {
   return response.json();
 }
 
+function getCondition({ weather }) {
+  const [condition] = weather ?? [];
+  return {
+    description: condition?.description ?? null,
+    icon: condition?.icon ?? null,
+  };
+}
+
+function toForecastDay(point) {
+  return { dt: point.dt, temperature: point.main.temp, ...getCondition(point) };
+}
+
 export async function getCityDirect(city, countryCode, limit = 1) {
   const data = await request(
     '/geo/1.0/direct',
@@ -73,13 +87,19 @@ export async function getCityDirect(city, countryCode, limit = 1) {
     'city direct'
   );
   if (!Array.isArray(data) || data.length === 0) throw new GeoNotFoundError();
-  return { lat: data[0].lat, lon: data[0].lon };
+  const [place] = data;
+  return {
+    lat: place.lat,
+    lon: place.lon,
+    city: place.name,
+    country: place.country,
+  };
 }
 
 export async function getCityReverse(lat, lon) {
   const data = await request('/geo/1.0/reverse', { lat, lon }, 'city reverse');
-  if (!Array.isArray(data) || data.length === 0) throw new GeoNotFoundError();
-  return { city: data[0].name ?? null, country: data[0].country ?? null };
+  const [place] = Array.isArray(data) ? data : [];
+  return { city: place?.name ?? null, country: place?.country ?? null };
 }
 
 export async function getCityInfo(lat, lon) {
@@ -94,5 +114,15 @@ export async function getCityInfo(lat, lon) {
     temperature: data.main.temp,
     humidity: data.main.humidity,
     pressure: data.main.pressure,
+    ...getCondition(data),
   };
+}
+
+export async function getForecast(lat, lon) {
+  const data = await request(
+    '/data/2.5/forecast',
+    { lat, lon, units: 'metric' },
+    'forecast'
+  );
+  return pickDailyPoints(data.list, data.city.timezone).map(toForecastDay);
 }
