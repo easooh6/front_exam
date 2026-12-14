@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import Layout from './components/layout/Layout.jsx'
 import StatusView from './components/status/StatusView.jsx'
@@ -11,30 +11,36 @@ const AddCityPage = lazy(() => import('./pages/AddCityPage.jsx'))
 const SettingsPage = lazy(() => import('./pages/SettingsPage.jsx'))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage.jsx'))
 
+const APP_TITLE = 'Weather Atlas'
+
 const PAGE_ROUTES = [
-  { path: '/', Page: HomePage },
-  { path: '/cities', Page: CitiesPage },
-  { path: '/cities/:id', Page: CityDetailsPage },
-  { path: '/favorites', Page: FavoritesPage },
-  { path: '/add', Page: AddCityPage },
-  { path: '/settings', Page: SettingsPage },
-  { path: '*', Page: NotFoundPage },
+  { path: '/', title: 'Главная', Page: HomePage },
+  { path: '/cities', title: 'Города', Page: CitiesPage },
+  { path: '/cities/:id', title: 'Погода в городе', Page: CityDetailsPage },
+  { path: '/favorites', title: 'Избранное', Page: FavoritesPage },
+  { path: '/add', title: 'Добавить город', Page: AddCityPage },
+  { path: '/settings', title: 'Настройки', Page: SettingsPage },
+  { path: '*', title: 'Страница не найдена', Page: NotFoundPage },
 ]
+
+function RoutePage({ title, Page }) {
+  useEffect(() => {
+    document.title = `${title} · ${APP_TITLE}`
+  }, [title])
+
+  return (
+    <Suspense fallback={<StatusView loading />}>
+      <Page />
+    </Suspense>
+  )
+}
 
 export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        {PAGE_ROUTES.map(({ path, Page }) => (
-          <Route
-            key={path}
-            path={path}
-            element={
-              <Suspense fallback={<StatusView loading />}>
-                <Page />
-              </Suspense>
-            }
-          />
+        {PAGE_ROUTES.map(({ path, title, Page }) => (
+          <Route key={path} path={path} element={<RoutePage title={title} Page={Page} />} />
         ))}
       </Route>
     </Routes>
