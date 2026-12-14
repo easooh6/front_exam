@@ -7,7 +7,7 @@ export default function SearchInput({ value, onChange }) {
   return (
     <div className={styles.field}>
       <label className={styles.label} htmlFor={inputId}>
-        Поиск города
+        Search cities
       </label>
       <input
         className={styles.control}

@@ -12,11 +12,11 @@ export default function FavoritesPage() {
 
   return (
     <>
-      <h1>Избранное</h1>
+      <h1>Favorites</h1>
 
       {!hasFavorites && !hasCustomCities ? (
         <p>
-          Пока пусто. <Link to="/cities">Выбрать города в каталоге</Link>
+          Nothing here yet. <Link to="/cities">Pick cities in the catalog</Link>
         </p>
       ) : null}
 
@@ -24,13 +24,13 @@ export default function FavoritesPage() {
         <>
           <div className={styles.actions}>
             <Modal>
-              <Modal.Trigger variant="secondary">Очистить всё</Modal.Trigger>
-              <Modal.Content title="Очистить избранное?">
-                <p>Все города с отметкой ♥ будут убраны. Список «Мои города» останется.</p>
+              <Modal.Trigger variant="secondary">Clear all</Modal.Trigger>
+              <Modal.Content title="Clear favorites?">
+                <p>All cities marked with ♥ will be removed. My cities will stay.</p>
                 <div className={styles.buttons}>
-                  <Modal.Close>Отмена</Modal.Close>
+                  <Modal.Close>Cancel</Modal.Close>
                   <Modal.Close variant="danger" onClick={clearFavorites}>
-                    Очистить
+                    Clear
                   </Modal.Close>
                 </div>
               </Modal.Content>
@@ -42,7 +42,7 @@ export default function FavoritesPage() {
 
       {hasCustomCities ? (
         <section>
-          <h2>Мои города</h2>
+          <h2>My cities</h2>
           <ul className={styles.list}>
             {customCities.map((customCity) => (
               <li key={customCity.id}>

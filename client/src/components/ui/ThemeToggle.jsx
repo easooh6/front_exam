@@ -3,9 +3,9 @@ import { THEMES, useTheme } from '../../context/ThemeContext.jsx'
 import styles from './ThemeToggle.module.css'
 
 const THEME_LABELS = {
-  light: 'Светлая',
-  dark: 'Тёмная',
-  contrast: 'Контраст',
+  light: 'Light',
+  dark: 'Dark',
+  contrast: 'High contrast',
 }
 
 export default function ThemeToggle() {
@@ -14,7 +14,7 @@ export default function ThemeToggle() {
 
   return (
     <fieldset className={styles.group}>
-      <legend className="visually-hidden">Тема оформления</legend>
+      <legend className="visually-hidden">Color theme</legend>
       {THEMES.map((themeName) => (
         <label className={styles.option} key={themeName}>
           <input

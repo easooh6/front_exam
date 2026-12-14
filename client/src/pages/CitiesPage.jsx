@@ -28,7 +28,7 @@ export default function CitiesPage() {
 
   return (
     <>
-      <h1>Города</h1>
+      <h1>Cities</h1>
       <FilterBar
         query={query}
         onQueryChange={setQuery}
@@ -37,7 +37,7 @@ export default function CitiesPage() {
         sort={sort}
         onSortChange={setSort}
       />
-      <p aria-live="polite">{isLoaded ? `Найдено: ${visibleCities.length}` : null}</p>
+      <p aria-live="polite">{isLoaded ? `Found: ${visibleCities.length}` : null}</p>
       <StatusView loading={loading} error={error} isEmpty={visibleCities.length === 0} onRetry={reload}>
         {() => <CityList cities={visibleCities} isFavorite={isFavorite} onToggleFavorite={toggleFavorite} />}
       </StatusView>

@@ -8,8 +8,8 @@ import AddCityPage from './AddCityPage.jsx'
 vi.mock('../api/weatherApi.jsx', () => ({ getWeatherByCity: vi.fn() }))
 
 async function fillForm(user, city, country) {
-  await user.type(screen.getByLabelText('Город'), city)
-  await user.type(screen.getByLabelText('Код страны'), country)
+  await user.type(screen.getByLabelText('City'), city)
+  await user.type(screen.getByLabelText('Country code'), country)
   await user.tab()
 }
 
@@ -21,14 +21,14 @@ describe('AddCityPage', () => {
     renderWithProviders(<AddCityPage />)
     await fillForm(user, 'Astana', 'RUS')
 
-    expect(screen.getByRole('alert')).toHaveTextContent('Код страны: две латинские буквы')
-    expect(screen.getByRole('button', { name: 'Добавить' })).toBeDisabled()
+    expect(screen.getByRole('alert')).toHaveTextContent('Country code: two Latin letters')
+    expect(screen.getByRole('button', { name: 'Add city' })).toBeDisabled()
 
-    await user.clear(screen.getByLabelText('Код страны'))
-    await user.type(screen.getByLabelText('Код страны'), 'KZ')
+    await user.clear(screen.getByLabelText('Country code'))
+    await user.type(screen.getByLabelText('Country code'), 'KZ')
 
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Добавить' })).toBeEnabled()
+    expect(screen.getByRole('button', { name: 'Add city' })).toBeEnabled()
   })
 
   it('shows a success message after the city is found', async () => {
@@ -37,9 +37,9 @@ describe('AddCityPage', () => {
     renderWithProviders(<AddCityPage />)
     await fillForm(user, 'Astana', 'kz')
 
-    await user.click(screen.getByRole('button', { name: 'Добавить' }))
+    await user.click(screen.getByRole('button', { name: 'Add city' }))
 
-    expect(await screen.findByRole('status')).toHaveTextContent('Город Astana добавлен')
+    expect(await screen.findByRole('status')).toHaveTextContent('Astana was added')
     expect(getWeatherByCity).toHaveBeenCalledWith('Astana', 'KZ')
   })
 
@@ -49,8 +49,8 @@ describe('AddCityPage', () => {
     renderWithProviders(<AddCityPage />)
     await fillForm(user, 'Qwerty', 'KZ')
 
-    await user.click(screen.getByRole('button', { name: 'Добавить' }))
+    await user.click(screen.getByRole('button', { name: 'Add city' }))
 
-    expect(await screen.findByRole('alert')).toHaveTextContent('Город не найден')
+    expect(await screen.findByRole('alert')).toHaveTextContent('City not found')
   })
 })

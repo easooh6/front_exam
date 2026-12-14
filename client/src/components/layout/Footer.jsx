@@ -8,10 +8,10 @@ export default function Footer() {
     <footer className={styles.footer}>
       <div className={styles.inner}>
         <p className={styles.text}>
-          Данные о погоде: <a href={WEATHER_SOURCE_URL}>OpenWeather</a>
+          Weather data: <a href={WEATHER_SOURCE_URL}>OpenWeather</a>
         </p>
         <p className={styles.text}>
-          <a href={REPOSITORY_URL}>Код проекта на GitHub</a>
+          <a href={REPOSITORY_URL}>Source code on GitHub</a>
         </p>
       </div>
     </footer>

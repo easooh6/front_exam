@@ -8,7 +8,7 @@ export default function SortSelect({ value, onChange }) {
   return (
     <div className={styles.field}>
       <label className={styles.label} htmlFor={selectId}>
-        Сортировка
+        Sort by
       </label>
       <select className={styles.control} id={selectId} value={value} onChange={(event) => onChange(event.target.value)}>
         {SORT_OPTIONS.map((option) => (

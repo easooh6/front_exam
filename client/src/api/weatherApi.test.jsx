@@ -9,13 +9,13 @@ describe('weatherApi errors', () => {
 
     await expect(getCities()).rejects.toMatchObject({
       status: 0,
-      message: expect.stringMatching(/нет связи с сервером/i),
+      message: expect.stringMatching(/cannot reach the server/i),
     })
   })
 
-  it('keeps the HTTP status and explains it in Russian', async () => {
+  it('keeps the HTTP status and explains it to the user', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('{}', { status: 404 })))
 
-    await expect(getCity('nowhere')).rejects.toMatchObject({ status: 404, message: 'Город не найден' })
+    await expect(getCity('nowhere')).rejects.toMatchObject({ status: 404, message: 'City not found' })
   })
 })

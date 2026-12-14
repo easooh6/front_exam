@@ -3,7 +3,7 @@ import { screen } from '@testing-library/react'
 import App from './App.jsx'
 import { renderWithProviders } from './test/renderWithProviders.jsx'
 
-const MENU_LINK_NAMES = ['Главная', 'Города', 'Избранное', 'Добавить', 'Настройки']
+const MENU_LINK_NAMES = ['Home', 'Cities', 'Favorites', 'Add city', 'Settings']
 
 describe('App', () => {
   it('shows the 404 heading on an unknown route', async () => {
@@ -13,8 +13,8 @@ describe('App', () => {
 
   it('renders the main menu links', async () => {
     renderWithProviders(<App />)
-    await screen.findByRole('heading', { level: 1, name: 'Главная' })
-    const menu = screen.getByRole('navigation', { name: 'Основное меню' })
+    await screen.findByRole('heading', { level: 1, name: 'Home' })
+    const menu = screen.getByRole('navigation', { name: 'Main menu' })
     MENU_LINK_NAMES.forEach((name) => {
       expect(menu).toContainElement(screen.getAllByRole('link', { name })[0])
     })

@@ -2,10 +2,10 @@ export const REGIONS = ['Europe', 'Asia', 'Americas', 'Africa', 'Oceania']
 export const ALL_REGIONS = 'all'
 
 export const SORT_OPTIONS = [
-  { value: 'name-asc', label: 'По названию' },
-  { value: 'temp-desc', label: 'Сначала тёплые' },
-  { value: 'temp-asc', label: 'Сначала холодные' },
-  { value: 'humidity-desc', label: 'Сначала влажные' },
+  { value: 'name-asc', label: 'Name' },
+  { value: 'temp-desc', label: 'Warmest first' },
+  { value: 'temp-asc', label: 'Coldest first' },
+  { value: 'humidity-desc', label: 'Most humid first' },
 ]
 
 const ICON_BASE_URL = 'https://openweathermap.org/img/wn'

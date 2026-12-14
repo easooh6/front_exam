@@ -9,16 +9,16 @@ const MOCK_DELAY_MS = 300
 const NOT_FOUND_STATUS = 404
 const NETWORK_ERROR_STATUS = 0
 const ABORT_ERROR_NAME = 'AbortError'
-const CITY_NOT_FOUND_MESSAGE = 'Город не найден'
-const NETWORK_ERROR_MESSAGE = 'Нет связи с сервером. Проверьте подключение и попробуйте ещё раз.'
-const DEFAULT_ERROR_MESSAGE = 'Не удалось загрузить данные. Попробуйте ещё раз.'
+const CITY_NOT_FOUND_MESSAGE = 'City not found'
+const NETWORK_ERROR_MESSAGE = 'Cannot reach the server. Check your connection and try again.'
+const DEFAULT_ERROR_MESSAGE = 'Could not load the data. Please try again.'
 const ERROR_MESSAGES_BY_STATUS = {
-  400: 'Некорректный запрос.',
+  400: 'The request is invalid.',
   404: CITY_NOT_FOUND_MESSAGE,
-  429: 'Слишком много запросов. Подождите минуту и попробуйте снова.',
-  500: 'Сервис погоды временно недоступен. Попробуйте позже.',
-  502: 'Сервис погоды временно недоступен. Попробуйте позже.',
-  504: 'Сервис погоды не ответил вовремя. Попробуйте позже.',
+  429: 'Too many requests. Wait a minute and try again.',
+  500: 'The weather service is temporarily unavailable. Please try later.',
+  502: 'The weather service is temporarily unavailable. Please try later.',
+  504: 'The weather service did not respond in time. Please try later.',
 }
 
 export class ApiError extends Error {

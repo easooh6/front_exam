@@ -23,7 +23,7 @@ export default function Layout() {
   return (
     <div className={styles.page}>
       <a className={styles.skipLink} href="#main">
-        Перейти к содержимому
+        Skip to content
       </a>
       <Header />
       <main className={styles.main} id="main" ref={mainRef} tabIndex={-1}>
