@@ -1,0 +1,16 @@
+.weather {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.city,
+.temperature {
+  margin: 0;
+}
+
+.temperature {
+  font-size: var(--font-size-2xl);
+  font-weight: 600;
+}
