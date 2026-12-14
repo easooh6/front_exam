@@ -5,11 +5,21 @@ const API_BASE_URL = import.meta.env.VITE_API_URL ?? ''
 const USE_MOCKS = import.meta.env.VITE_USE_MOCKS === 'true'
 const CITIES_PATH = '/api/cities'
 const WEATHER_PATH = '/api/weather'
-const REQUEST_FAILED_MESSAGE = 'Request failed'
 const MOCK_DELAY_MS = 300
 const NOT_FOUND_STATUS = 404
-const CITY_NOT_FOUND_MESSAGE = 'City not found'
+const NETWORK_ERROR_STATUS = 0
 const ABORT_ERROR_NAME = 'AbortError'
+const CITY_NOT_FOUND_MESSAGE = 'Город не найден'
+const NETWORK_ERROR_MESSAGE = 'Нет связи с сервером. Проверьте подключение и попробуйте ещё раз.'
+const DEFAULT_ERROR_MESSAGE = 'Не удалось загрузить данные. Попробуйте ещё раз.'
+const ERROR_MESSAGES_BY_STATUS = {
+  400: 'Некорректный запрос.',
+  404: CITY_NOT_FOUND_MESSAGE,
+  429: 'Слишком много запросов. Подождите минуту и попробуйте снова.',
+  500: 'Сервис погоды временно недоступен. Попробуйте позже.',
+  502: 'Сервис погоды временно недоступен. Попробуйте позже.',
+  504: 'Сервис погоды не ответил вовремя. Попробуйте позже.',
+}
 
 export class ApiError extends Error {
   constructor(message, status) {
@@ -19,18 +29,22 @@ export class ApiError extends Error {
   }
 }
 
-async function readErrorMessage(response) {
+function getErrorMessage(status) {
+  return ERROR_MESSAGES_BY_STATUS[status] ?? DEFAULT_ERROR_MESSAGE
+}
+
+async function fetchOrThrowNetworkError(url, signal) {
   try {
-    const body = await response.json()
-    return body?.message || REQUEST_FAILED_MESSAGE
-  } catch {
-    return REQUEST_FAILED_MESSAGE
+    return await fetch(url, { signal })
+  } catch (error) {
+    if (error.name === ABORT_ERROR_NAME) throw error
+    throw new ApiError(NETWORK_ERROR_MESSAGE, NETWORK_ERROR_STATUS)
   }
 }
 
 async function request(path, { signal } = {}) {
-  const response = await fetch(`${API_BASE_URL}${path}`, { signal })
-  if (!response.ok) throw new ApiError(await readErrorMessage(response), response.status)
+  const response = await fetchOrThrowNetworkError(`${API_BASE_URL}${path}`, signal)
+  if (!response.ok) throw new ApiError(getErrorMessage(response.status), response.status)
   return response.json()
 }
 
